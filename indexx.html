@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — To-Do List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="csss.css">
+</head>
+<body>
+
+<main class="board" role="main">
+
+  <header class="board__header">
+    <div class="header__text">
+      <p class="eyebrow">Buku Catatan Harian</p>
+      <h1>Ledger<span class="dot">.</span></h1>
+    </div>
+
+    <div class="seal" id="seal" aria-hidden="true">
+      <svg viewBox="0 0 100 100" class="seal__ring">
+        <circle cx="50" cy="50" r="44" />
+        <circle cx="50" cy="50" r="44" id="seal-progress" pathLength="100"/>
+      </svg>
+      <div class="seal__label">
+        <span id="seal-count">0/0</span>
+        <small>selesai</small>
+      </div>
+    </div>
+  </header>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <input
+      type="text"
+      id="task-input"
+      placeholder="Tulis satu hal yang harus dikerjakan…"
+      aria-label="Tugas baru"
+      maxlength="140"
+    >
+    <button type="submit" aria-label="Tambah tugas">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+  </form>
+
+  <nav class="filters" id="filters" role="tablist" aria-label="Filter tugas">
+    <button class="filter active" data-filter="all" role="tab" aria-selected="true">Semua</button>
+    <button class="filter" data-filter="active" role="tab" aria-selected="false">Berjalan</button>
+    <button class="filter" data-filter="completed" role="tab" aria-selected="false">Selesai</button>
+  </nav>
+
+  <section class="ledger" aria-label="Daftar tugas">
+    <ul id="task-list"></ul>
+
+    <div class="empty-state" id="empty-state">
+      <i class="fa-regular fa-feather"></i>
+      <p>Halaman ini masih kosong.</p>
+      <span>Tambahkan tugas pertamamu di atas.</span>
+    </div>
+  </section>
+
+  <footer class="board__footer" id="footer">
+    <span id="remaining-text">0 tugas tersisa</span>
+    <button id="clear-completed" type="button">Hapus yang selesai</button>
+  </footer>
+
+</main>
+
+<script src="javascriptt.js"></script>
+</body>
+</html>
